@@ -1,0 +1,71 @@
+### ใช้กับส่วนขยาย REST Client ใน VS Code (กด Send Request เหนือแต่ละคำขอ)
+@host = http://localhost:3000
+
+### ตอนที่ 4 - เส้นทางเริ่มต้น (Hello World!)
+GET {{host}}/
+
+### ตอนที่ 5.5 - converter (คาดหวัง 200 / 400 / 400)
+GET {{host}}/converter?value=10
+
+###
+GET {{host}}/converter
+
+###
+GET {{host}}/converter?value=abc
+
+### ====== โจทย์ที่ 1: ค่าจัดส่งพัสดุ ======
+### คาดหวัง total = 50
+GET {{host}}/shipping?weight=1&zone=bangkok
+
+### คาดหวัง total = 96
+GET {{host}}/shipping?weight=2.5&zone=north
+
+### คาดหวัง total = 75
+GET {{host}}/shipping?weight=0.5&zone=south
+
+### คาดหวัง 400
+GET {{host}}/shipping?weight=-1&zone=north
+
+### คาดหวัง 400 (ไม่ระบุน้ำหนัก)
+GET {{host}}/shipping?zone=north
+
+### คาดหวัง 400 (เขตไม่รู้จัก)
+GET {{host}}/shipping?weight=2&zone=mars
+
+### ====== โจทย์ที่ 2: ค่าปรับหนังสือ ======
+### คาดหวัง total = 0
+GET {{host}}/fine?days=2&type=general
+
+### คาดหวัง total = 25
+GET {{host}}/fine?days=8&type=general
+
+### คาดหวัง total = 140
+GET {{host}}/fine?days=10&type=reserve
+
+### คาดหวัง total = 500 (ชนเพดาน)
+GET {{host}}/fine?days=60&type=reference
+
+### คาดหวัง 400
+GET {{host}}/fine?days=-3&type=general
+
+### คาดหวัง 400 (ประเภทไม่รู้จัก)
+GET {{host}}/fine?days=5&type=magazine
+
+### ====== โจทย์ที่ 3: ค่าไฟฟ้าแบบขั้นบันได ======
+### คาดหวัง total = 340
+GET {{host}}/electricity?units=100&type=residential
+
+### คาดหวัง total = 690
+GET {{host}}/electricity?units=200&type=residential
+
+### คาดหวัง total = 1940
+GET {{host}}/electricity?units=500&type=business
+
+### คาดหวัง total = 40 (ค่าบริการอย่างเดียว)
+GET {{host}}/electricity?units=0&type=residential
+
+### คาดหวัง 400
+GET {{host}}/electricity?units=abc&type=residential
+
+### คาดหวัง 400 (ประเภทไม่รู้จัก)
+GET {{host}}/electricity?units=100&type=factory
